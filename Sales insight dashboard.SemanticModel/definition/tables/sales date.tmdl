@@ -1,0 +1,71 @@
+table 'sales date'
+	lineageTag: 427a1d75-2c25-46c1-b172-ffbe6c0dd926
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 79809723-6e5e-4f8f-b142-9acd0f6e4526
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: d8351dee-e482-49e2-9e37-b0bef79673cf
+			defaultHierarchy: LocalDateTable_417698ce-e2ca-4b43-8c14-52400a34cedf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cy_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8fd65bc9-14e0-475a-a9d0-7266564a3eef
+		summarizeBy: none
+		sourceColumn: cy_date
+
+		variation Variation
+			isDefault
+			relationship: 005eea1f-aedf-459e-9069-43e17b7cf7a3
+			defaultHierarchy: LocalDateTable_042e2bf0-12b7-4fdb-bffd-fa6d6bb4121d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 733f3c07-08d9-42dd-9710-d42716186546
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 29da914d-8cf8-4c62-9921-a61381431cb8
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_yy_mmm
+		dataType: string
+		lineageTag: 2d0dcd7b-6f7e-439b-9121-e9ecbf61472b
+		summarizeBy: none
+		sourceColumn: date_yy_mmm
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'sales date' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "sales", [ReturnSingleDatabase=true]),
+				    sales_date = Source{[Schema="sales",Item="date"]}[Data]
+				in
+				    sales_date
+
+	annotation PBI_ResultType = Table
+

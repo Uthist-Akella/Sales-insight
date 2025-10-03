@@ -1,0 +1,93 @@
+table 'sales transactions'
+	lineageTag: 35444759-00f1-4a0e-bca1-375d92c13922
+
+	column product_code
+		dataType: string
+		lineageTag: 9e6d486c-b97a-4e67-97c1-79cd066ceb52
+		summarizeBy: none
+		sourceColumn: product_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_code
+		dataType: string
+		lineageTag: a3cb963f-0cc7-4cb3-b5f0-70c5d4fb17fb
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_code
+		dataType: string
+		lineageTag: 76bed1ee-9e57-489f-91b0-7a1fe953b384
+		summarizeBy: none
+		sourceColumn: market_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a3075e20-c4cc-48f1-bc26-dae37bd078fd
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sales_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 960ca672-1f6e-4c7e-b88a-3423bf4b94d5
+		summarizeBy: sum
+		sourceColumn: sales_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_amount
+		dataType: double
+		lineageTag: 4ff3eb0b-6dd1-41f4-b2f3-d1d579456c0d
+		summarizeBy: sum
+		sourceColumn: sales_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column currency
+		dataType: string
+		lineageTag: aefcceb2-dda2-4d3c-be84-79e2e0d402b2
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column normalized_sales
+		dataType: double
+		lineageTag: 149e2989-c755-4df2-a0a0-4c07e878a2f7
+		summarizeBy: sum
+		sourceColumn: normalized_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'sales transactions' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "sales", [ReturnSingleDatabase=true]),
+				    sales_transactions = Source{[Schema="sales",Item="transactions"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(sales_transactions, each ([sales_amount] <> -1 and [sales_amount] <> 0)),
+				    #"Added sales column" = Table.AddColumn(#"Filtered Rows", "Custom", each if [currency] = "USD" or [currency] = "USD#(cr)" then [sales_amount]*88.75 else [sales_amount]),
+				    #"Cleanup currency" = Table.SelectRows(#"Added sales column", each ([currency] = "INR#(cr)" or [currency] = "USD#(cr)")),
+				    #"Renamed Columns" = Table.RenameColumns(#"Cleanup currency",{{"Custom", "normalized_sales"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"normalized_sales", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

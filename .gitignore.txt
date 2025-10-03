@@ -1,0 +1,5 @@
+# Power BI temporary and user-specific files
+*.pbix
+*.pbiuser
+*.pbip.backup
+cache.abf

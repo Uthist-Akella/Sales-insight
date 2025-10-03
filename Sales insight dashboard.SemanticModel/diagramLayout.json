@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 637.38305001469348,
+            "y": 0
+          },
+          "nodeIndex": "sales customers",
+          "nodeLineageTag": "d5db7b10-9632-4bf0-95d8-2ff0ad2e8a68",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 630.98304848881469,
+            "y": 279
+          },
+          "nodeIndex": "sales date",
+          "nodeLineageTag": "427a1d75-2c25-46c1-b172-ffbe6c0dd926",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 54.783051540572615,
+            "y": 309
+          },
+          "nodeIndex": "sales markets",
+          "nodeLineageTag": "54102117-4a62-4ca2-bafb-29a7f0905ff7",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 57,
+            "y": 0
+          },
+          "nodeIndex": "sales products",
+          "nodeLineageTag": "37fd490e-801c-4e60-a47a-c9d1eba67443",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 332.20156119318511,
+            "y": 93
+          },
+          "nodeIndex": "sales transactions",
+          "nodeLineageTag": "35444759-00f1-4a0e-bca1-375d92c13922",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 866.59999847412087,
+            "y": 187.5
+          },
+          "nodeIndex": "BaseMeasures",
+          "nodeLineageTag": "324caf6b-2ec4-4fc5-a119-752ed88b79f2",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

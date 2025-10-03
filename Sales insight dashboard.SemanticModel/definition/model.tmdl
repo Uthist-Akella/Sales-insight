@@ -1,0 +1,26 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-AU
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["sales customers","sales date","sales products","sales markets","sales transactions","BaseMeasures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'sales customers'
+ref table 'sales date'
+ref table DateTableTemplate_2e626a8f-31b0-4d41-a024-d9b00df67a42
+ref table LocalDateTable_417698ce-e2ca-4b43-8c14-52400a34cedf
+ref table LocalDateTable_042e2bf0-12b7-4fdb-bffd-fa6d6bb4121d
+ref table 'sales products'
+ref table 'sales markets'
+ref table 'sales transactions'
+ref table BaseMeasures
+
+ref cultureInfo en-IN
+

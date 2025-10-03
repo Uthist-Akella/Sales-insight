@@ -1,0 +1,38 @@
+table 'sales customers'
+	lineageTag: d5db7b10-9632-4bf0-95d8-2ff0ad2e8a68
+
+	column customer_code
+		dataType: string
+		lineageTag: e7854739-56ba-4122-93ff-a2dd1b4dc8ec
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column custmer_name
+		dataType: string
+		lineageTag: 72ae608d-629e-4d60-a419-6b9f22d3f220
+		summarizeBy: none
+		sourceColumn: custmer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_type
+		dataType: string
+		lineageTag: 7b81581f-b0d5-4bf3-b86d-ebd0dd45fe46
+		summarizeBy: none
+		sourceColumn: customer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'sales customers' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "sales", [ReturnSingleDatabase=true]),
+				    sales_customers = Source{[Schema="sales",Item="customers"]}[Data]
+				in
+				    sales_customers
+
+	annotation PBI_ResultType = Table
+

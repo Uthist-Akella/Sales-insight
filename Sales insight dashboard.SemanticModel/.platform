@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Sales insight dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b1bed7b8-8a65-443b-8ffe-65cf25d1cb73"
+  }
+}

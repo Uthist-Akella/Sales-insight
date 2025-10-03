@@ -1,0 +1,26 @@
+relationship d8351dee-e482-49e2-9e37-b0bef79673cf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'sales date'.date
+	toColumn: LocalDateTable_417698ce-e2ca-4b43-8c14-52400a34cedf.Date
+
+relationship 005eea1f-aedf-459e-9069-43e17b7cf7a3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'sales date'.cy_date
+	toColumn: LocalDateTable_042e2bf0-12b7-4fdb-bffd-fa6d6bb4121d.Date
+
+relationship AutoDetected_5da958bc-adc7-4e27-9772-b7442000a38c
+	fromColumn: 'sales transactions'.customer_code
+	toColumn: 'sales customers'.customer_code
+
+relationship AutoDetected_5765b4a1-b817-44dc-acaa-08dfb341da74
+	fromColumn: 'sales transactions'.product_code
+	toColumn: 'sales products'.product_code
+
+relationship 35e933c5-d659-831f-adcd-52b634714c45
+	fromColumn: 'sales transactions'.market_code
+	toColumn: 'sales markets'.markets_code
+
+relationship 76207abe-c66e-42cb-aad0-af6d881a3528
+	fromColumn: 'sales transactions'.order_date
+	toColumn: 'sales date'.date
+

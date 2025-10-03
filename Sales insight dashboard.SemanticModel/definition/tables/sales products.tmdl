@@ -1,0 +1,30 @@
+table 'sales products'
+	lineageTag: 37fd490e-801c-4e60-a47a-c9d1eba67443
+
+	column product_code
+		dataType: string
+		lineageTag: c846c489-4db0-4f1a-8d02-38606ec0e85c
+		summarizeBy: none
+		sourceColumn: product_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_type
+		dataType: string
+		lineageTag: 7f8d6ed5-8552-4ed4-a3bf-957c152128c9
+		summarizeBy: none
+		sourceColumn: product_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'sales products' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "sales", [ReturnSingleDatabase=true]),
+				    sales_products = Source{[Schema="sales",Item="products"]}[Data]
+				in
+				    sales_products
+
+	annotation PBI_ResultType = Table
+
